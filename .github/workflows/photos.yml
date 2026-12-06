@@ -1,5 +1,9 @@
 name: Import photos
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/photos.yml
 permissions:
   contents: write
 jobs:
