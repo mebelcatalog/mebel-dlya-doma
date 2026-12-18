@@ -1050,6 +1050,25 @@
     setTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
   });
 
+  function addAvitoLinks() {
+    var url = 'https://www.avito.ru/user/e76a98c8dae6a4c8a8a1faac48f5803b/profile?src=sharing';
+    var badge = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><g stroke="none"><circle cx="7" cy="7" r="5" fill="#00aaff"/><circle cx="18" cy="6" r="4" fill="#a169f7"/><circle cx="6" cy="18" r="4" fill="#ff6163"/><circle cx="17" cy="17" r="5" fill="#97cf26"/></g></svg>';
+    var link = document.createElement('a');
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.title = 'Профиль на Авито';
+    link.setAttribute('aria-label', link.title);
+    link.className = 'icon-btn avito-link';
+    link.innerHTML = badge;
+    $('.topbar-actions [data-open-contacts]').before(link);
+    var home = link.cloneNode(true);
+    home.className = 'btn btn--line avito-link';
+    home.append(document.createTextNode(link.title));
+    $('.home-cta').append(home);
+  }
+
+  addAvitoLinks();
   renderContacts();
   renderHome();
   bindFilters();
